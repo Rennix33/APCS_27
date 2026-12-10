@@ -2,6 +2,14 @@ import java.util.*;
 import java.io.*;
 
 class starter {
+    static boolean character(String p, String y){
+            for(int j = 0; j < y.length(); j++){
+                if(p.indexOf(y.substring(j, j+1)) != -1){
+                    return true;
+                }
+            }
+            return false;
+        }
 	public static void main(String args[]) throws Exception {
 		//Creating File instance to reference text file in Java
         File text = new File("./passwords.txt");			// This file must be in the same folder as your java/class files.
@@ -28,8 +36,30 @@ class starter {
         }  
 
 		/* ----------------------------------------------------------------------------------------- */
-		// Start here, use the array passwords
+		String y = "!@#$%^&";
+        
+        
+        
+        int strength1 = 0;
+        int strength2 = 0;
+        int strength3 = 0;
 
+        for(int z = 0; z < passwords.length; z++){
+            if(passwords[z].length() > 7){
+                strength1++;
+            }
+            else if(character(passwords[z], y)){
+                strength2++;
+            }
+            else{
+                strength3++;
+            }
+        }
+        
+        System.out.println("There are " + strength1 + " with strength level 1 with 8 or more characters");
+        System.out.println("There are " + strength2 + " with strength level 2");
+        System.out.print("There are " + strength3 + " with strength level 3");
 		
 	}
 }
+        

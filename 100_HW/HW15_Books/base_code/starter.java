@@ -32,7 +32,9 @@ class starter {
 			System.out.println();
 
 			// Your code goes here.
-
+			if(textFile.equals("print")){
+				
+			}
 			System.out.println("----------");
 		}
 	}
@@ -42,7 +44,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i = 0; i < arr.length; i++){
+			System.out.print(arr[i] + " ");
+		}
 	}
 
 
